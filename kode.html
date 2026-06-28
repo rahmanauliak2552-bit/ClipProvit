@@ -1,0 +1,1134 @@
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipProvit - Solusi AI Clipper Video Praktis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-blue-500 selection:text-white">
+
+    <!-- Top Promo Bar with Countdown Timer -->
+    <div class="bg-blue-600 text-white text-xs md:text-sm font-semibold py-2.5 px-4 text-center sticky top-0 z-50 shadow-md flex flex-col sm:flex-row items-center justify-center gap-2">
+        <span>⚡ PROMO BATCH 2 (Cuma Rp 49.000) AKAN BERAKHIR DALAM:</span>
+        <div class="flex items-center space-x-1 font-mono bg-blue-800 px-2 py-0.5 rounded text-yellow-300">
+            <span id="timer-top-hours">02</span><span>j</span>
+            <span class="animate-pulse">:</span>
+            <span id="timer-top-minutes">14</span><span>m</span>
+            <span class="animate-pulse">:</span>
+            <span id="timer-top-seconds">35</span><span>d</span>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-100 py-4 px-4 sticky top-[72px] sm:top-[44px] z-40">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <!-- Logo SVG -->
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span class="text-xl font-extrabold text-slate-900 tracking-tight">ClipProvit</span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+                <a href="#bukti" class="hover:text-blue-600 transition">Bukti Pasar</a>
+                <a href="#cara-kerja" class="hover:text-blue-600 transition">Cara Kerja</a>
+                <a href="#fitur" class="hover:text-blue-600 transition">Fitur Unggulan</a>
+                <a href="#hitung-cuan" class="hover:text-blue-600 transition">Hitung Cuan</a>
+                <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
+            </nav>
+            <div>
+                <a href="https://market.provi.id/form/clipprovit?ref=MUHA2026FF91" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-bold py-2.5 px-4 rounded-full transition-all shadow-sm inline-block">
+                    Ambil Akses
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-white pt-12 pb-20 px-4 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block border border-blue-100">
+                Kesempatan Emas di Tahun 2026
+            </span>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                Brand & Kreator Lagi Rebutan <span class="text-blue-600">Clipper</span>.<br class="hidden md:inline">
+                Jangan Nunggu Sampe Kompetitor Ambil Semua Celah Ini!
+            </h1>
+            <p class="text-base md:text-xl text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Tiap hari ada ribuan jam podcast, live streaming, webinar, dan vlog panjang dirilis. Yang mereka cari sekarang: <strong class="text-slate-800">orang yang bisa nemuin momen terbaik, bikin teks caption otomatis, lalu jadiin video klip pendek viral.</strong>
+            </p>
+
+            <!-- Price Card Highlight with Countdown Timer -->
+            <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-6 max-w-lg mx-auto mb-10 shadow-sm relative">
+                <div class="flex items-center justify-between mb-4 mt-2">
+                    <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded">Batch 2 — Sedang Berjalan</span>
+                    <span class="text-sm text-blue-600 font-semibold">Hemat Rp 450.000</span>
+                </div>
+                <div class="flex items-baseline space-x-3 justify-center">
+                    <span class="text-4xl md:text-5xl font-black text-slate-950">Rp 49.000</span>
+                    <span class="text-slate-400 line-through text-lg">Rp 499.000</span>
+                </div>
+
+                <!-- Custom In-Card Timer -->
+                <div class="mt-4 p-3 bg-white rounded-xl border border-blue-100 shadow-sm">
+                    <p class="text-xs text-slate-500 font-bold mb-1.5">Sisa Waktu Penutupan Batch 2:</p>
+                    <div class="flex items-center justify-center space-x-2 font-mono">
+                        <div class="flex flex-col items-center">
+                            <span id="timer-card-hours" class="bg-blue-600 text-white px-2 py-1 rounded text-base font-bold min-w-[32px]">02</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-sans mt-0.5">Jam</span>
+                        </div>
+                        <span class="text-blue-600 font-bold text-lg mb-4">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="timer-card-minutes" class="bg-blue-600 text-white px-2 py-1 rounded text-base font-bold min-w-[32px]">14</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-sans mt-0.5">Menit</span>
+                        </div>
+                        <span class="text-blue-600 font-bold text-lg mb-4">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="timer-card-seconds" class="bg-blue-600 text-white px-2 py-1 rounded text-base font-bold min-w-[32px]">35</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-sans mt-0.5">Detik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-500 mt-4">
+                    ⚠️ Harga bakal naik jadi Rp 99.000 di batch berikutnya. Sekali bayar, nikmati akses selamanya tanpa pusing biaya bulanan!
+                </p>
+                <div class="mt-6 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 justify-center">
+                    <a href="https://market.provi.id/form/clipprovit?ref=MUHA2026FF91" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-8 rounded-xl transition shadow-lg shadow-blue-600/20 text-sm md:text-base text-center">
+                        Mulai Jadi Clipper Sekarang
+                    </a>
+                    <a href="#hitung-cuan" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold py-3.5 px-6 rounded-xl transition text-sm md:text-base flex items-center justify-center">
+                        💵 Hitung Potensi Cuan
+                    </a>
+                </div>
+            </div>
+
+            <!-- Trust Badge & USP -->
+            <div class="flex flex-wrap items-center justify-center gap-6 md:gap-12 text-slate-500 text-xs md:text-sm">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    <span>Tanpa Limit Token/Kredit</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Selalu Di-update & Ter-maintain</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Garansi Refund 100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none opacity-20">
+            <div class="absolute top-1/4 left-10 w-72 h-72 bg-blue-300 rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-sky-200 rounded-full filter blur-3xl"></div>
+        </div>
+    </section>
+
+    <!-- Mockup Dashboard Preview (Now Fully Interactive!) -->
+    <section class="bg-slate-50 py-12 px-4 border-y border-slate-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-white rounded-3xl border border-slate-200 p-3 md:p-6 shadow-2xl relative">
+                <!-- Top bar window mockup -->
+                <div class="flex items-center space-x-2 mb-4 border-b border-slate-100 pb-3">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                    <span class="text-xs text-slate-400 font-medium ml-2">ClipProvit Dashboard - Premium Demo Edition</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Left Side: Interactive Video Workspace -->
+                    <div class="md:col-span-2 bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col justify-between min-h-[340px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">🎬 Video Workspace</span>
+                                <span class="text-xs text-slate-500">Status: AI Ready</span>
+                            </div>
+
+                            <!-- INTERACTIVE SWITCH CONTAINER -->
+                            <div id="mock-workspace-content" class="w-full h-56 flex flex-col justify-center relative overflow-hidden">
+                                
+                                <!-- STATE 1: INPUT ZONE -->
+                                <div id="mock-input-zone" class="flex flex-col items-center justify-center h-full bg-slate-100/90 border-2 border-dashed border-slate-300 rounded-xl p-4 text-center transition-all">
+                                    <svg class="w-10 h-10 text-blue-500 mb-2 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <p class="text-xs font-extrabold text-slate-800">Coba Demo AI Clipper!</p>
+                                    <p class="text-[10px] text-slate-500 mb-3">Masukkan link YouTube atau upload file pendekmu</p>
+                                    <div class="flex w-full max-w-xs gap-1">
+                                        <input type="text" id="mock-yt-url" placeholder="https://youtube.com/watch?v=..." class="text-xxs px-2.5 py-2 bg-white border border-slate-200 rounded-lg flex-1 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                        <button onclick="processMockVideo()" class="bg-blue-600 hover:bg-blue-700 text-white text-xxs font-bold px-3 py-1.5 rounded-lg transition-all shadow-sm">Proses AI</button>
+                                    </div>
+                                    <label class="text-[10px] text-blue-600 hover:text-blue-700 cursor-pointer mt-2.5 font-semibold underline block">
+                                        Atau pilih file video lokal
+                                        <input type="file" id="mock-video-file" accept="video/*" class="hidden" onchange="handleMockFileSelect(this)">
+                                    </label>
+                                </div>
+
+                                <!-- STATE 2: LOADING / ANALYSIS ACTIVE -->
+                                <div id="mock-loading-zone" class="hidden flex flex-col items-center justify-center h-full bg-slate-100 rounded-xl p-6">
+                                    <div class="relative w-12 h-12 flex items-center justify-center mb-3">
+                                        <div class="absolute w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                                        <svg class="w-6 h-6 text-blue-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    </div>
+                                    <p id="mock-loading-text" class="text-xs font-bold text-slate-800">Menganalisis file video...</p>
+                                    <div class="w-48 bg-slate-200 h-2 rounded-full mt-3 overflow-hidden shadow-inner">
+                                        <div id="mock-progress" class="bg-blue-600 h-full w-0 transition-all duration-300"></div>
+                                    </div>
+                                </div>
+
+                                <!-- STATE 3: ACTIVE PLAYABLE ZONE -->
+                                <div id="mock-player-zone" class="hidden relative h-full bg-slate-950 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
+                                    <!-- Dynamic Video/Iframe wrapper -->
+                                    <div id="mock-video-container" class="w-full h-full flex items-center justify-center"></div>
+                                    
+                                    <!-- Face Locking Target Box Overlay -->
+                                    <div id="face-lock-box" class="absolute w-20 h-20 border-2 border-dashed border-blue-500 rounded-full pointer-events-none flex items-center justify-center transition-all duration-500 opacity-80" style="top: 25%; left: 35%;">
+                                        <div class="w-2.5 h-2.5 bg-blue-500 rounded-full animate-ping"></div>
+                                        <span class="absolute -top-6 bg-blue-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded tracking-wider uppercase whitespace-nowrap">Face Locked</span>
+                                    </div>
+
+                                    <!-- Interactive Dashboard UI controls (Reset) -->
+                                    <button onclick="resetMockDashboard()" class="absolute top-2 right-2 bg-black/60 hover:bg-black text-white p-1.5 rounded-lg text-xs transition backdrop-blur-sm z-10 flex items-center space-x-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3m0 0l3 3m-3-3v12"></path></svg>
+                                        <span class="text-[10px] font-bold pr-0.5">Reset</span>
+                                    </button>
+
+                                    <!-- Dynamic Subtitle Overlay -->
+                                    <div class="absolute bottom-4 left-0 right-0 text-center px-6 pointer-events-none z-10">
+                                        <span id="mock-subtitle" class="bg-black/85 text-yellow-300 text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md font-extrabold shadow-md border border-slate-800 inline-block leading-snug">
+                                            Menunggu video...
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-200/60 pt-3">
+                            <span>⏱️ Durasi Video: Auto-Clip</span>
+                            <span class="text-green-600 font-semibold flex items-center space-x-1">
+                                <span class="w-1.5 h-1.5 bg-green-500 rounded-full inline-block"></span>
+                                <span>Subtitles Synced (100%)</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: AI Smart Clip List -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold text-blue-400 mb-3 flex items-center justify-between">
+                                <span>AI Smart Clip Generator</span>
+                                <span id="clip-status-indicator" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-semibold transition-all">Demo Mode</span>
+                            </h4>
+                            <div class="space-y-3" id="mock-clips-list">
+                                <!-- Clip 1 -->
+                                <div id="mock-clip-1" onclick="selectMockClip(1)" class="bg-slate-800 p-2.5 rounded-lg border-2 border-transparent flex justify-between items-center cursor-pointer hover:bg-slate-700 transition">
+                                    <div>
+                                        <span class="text-xs font-bold block text-slate-200">Clip #1 - Intro Viral</span>
+                                        <span class="text-[10px] text-slate-400 block mt-0.5">⏱️ Durasi: 15 Detik</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">96% Match</span>
+                                </div>
+                                <!-- Clip 2 -->
+                                <div id="mock-clip-2" onclick="selectMockClip(2)" class="bg-slate-800 p-2.5 rounded-lg border-2 border-transparent flex justify-between items-center cursor-pointer hover:bg-slate-700 transition">
+                                    <div>
+                                        <span class="text-xs font-bold block text-slate-200">Clip #2 - Tips Bisnis</span>
+                                        <span class="text-[10px] text-slate-400 block mt-0.5">⏱️ Durasi: 15 Detik</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">92% Match</span>
+                                </div>
+                                <!-- Clip 3 -->
+                                <div id="mock-clip-3" onclick="selectMockClip(3)" class="bg-slate-800 p-2.5 rounded-lg border-2 border-transparent flex justify-between items-center cursor-pointer hover:bg-slate-700 transition">
+                                    <div>
+                                        <span class="text-xs font-bold block text-slate-200">Clip #3 - Quotes Penutup</span>
+                                        <span class="text-[10px] text-slate-400 block mt-0.5">⏱️ Durasi: 15 Detik</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded">89% Match</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="https://market.provi.id/form/clipprovit?ref=MUHA2026FF91" target="_blank" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-xl text-xs transition mt-6 block text-center shadow-lg shadow-blue-600/15">
+                            ⚡ Export All Clips
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof Section (Bukti Pasar) -->
+    <section id="bukti" class="py-20 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 text-sm font-bold tracking-wider uppercase bg-blue-50 px-3 py-1 rounded-full">Fakta Lapangan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-4">
+                    Bukan Sekadar Teori, Brand Ramai Nyari Jasa Clipper!
+                </h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
+                    Clipper video sekarang jadi incaran karena konten vertikal (TikTok/Reels/Shorts) adalah kunci utama brand buat dapetin jangkauan organic tinggi tanpa iklan berbayar.
+                </p>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 text-center">
+                    <span class="text-4xl font-black text-blue-600">Rp 1.5K - 5K</span>
+                    <h3 class="text-base font-semibold text-slate-800 mt-2">Tarif per 1.000 Views</h3>
+                    <p class="text-xs text-slate-500 mt-1">Standar industri kompensasi sistem bagi hasil views.</p>
+                </div>
+                <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 text-center">
+                    <span class="text-4xl font-black text-blue-600">16+ Brand</span>
+                    <h3 class="text-base font-semibold text-slate-800 mt-2">Aktif Buka Lowongan</h3>
+                    <p class="text-xs text-slate-500 mt-1">Berbagai kategori niche produk, edukasi, & hiburan.</p>
+                </div>
+                <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 text-center">
+                    <span class="text-4xl font-black text-blue-600">Rp 20 Juta</span>
+                    <h3 class="text-base font-semibold text-slate-800 mt-2">Budget Kontrak Tertinggi</h3>
+                    <p class="text-xs text-slate-500 mt-1">Untuk clipper berdedikasi tinggi dengan performa viral.</p>
+                </div>
+            </div>
+
+            <!-- Job Listing Visual Representation -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2.5 h-2.5 bg-green-500 rounded-full mr-2 inline-block animate-ping"></span>
+                    Lowongan Clipper Aktif Saat Ini (Rata-rata Platform Freelance)
+                </h3>
+                <div class="space-y-3">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900">Urgently Needed: TikTok Clipper for Podcast Show</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Sistem gaji pokok + bonus performa viewer viral</p>
+                        </div>
+                        <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">Aktif</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900">Clipper Video Edukasi Finansial & Investasi</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Dibutuhkan minimal 5 klip per minggu, bahan video disiapkan</p>
+                        </div>
+                        <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">Aktif</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-4 text-center">
+                    *ClipProvit murni alat bantu canggih untuk memotong video. Kami bukan penyedia lowongan, melainkan penyedia senjata agar kerjaanmu 10x lebih cepat!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Now (Kenapa Sekarang?) -->
+    <section class="py-20 px-4 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 text-sm font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Kenapa Sekarang?</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Yang Butuh Banyak, Yang Bisa Ngerjain Dikit</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Point 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">
+                            01
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">Tsunami Konten Panjang</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Webinar, podcast, Zoom meeting numpuk nggak karuan. Brand pusing gimana caranya nge-repurpose konten-konten itu jadi klip pendek yang padat isi.
+                        </p>
+                    </div>
+                </div>
+                <!-- Point 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">
+                            02
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">3 Detik Pertama Adalah Koentji</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Penonton cepet bosan. Makanya, brand butuh clipper yang pinter nemuin hook terbaik di awal video biar penonton nggak langsung swipe up.
+                        </p>
+                    </div>
+                </div>
+                <!-- Point 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">
+                            03
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">Kuncinya di Kuantitas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Algoritma sosial media menyukai konsistensi tinggi. Yang rajin upload dan mencoba berbagai variasi sudut pandang lah yang bakal keluar jadi pemenang.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section (Hitung Cuan) -->
+    <section id="hitung-cuan" class="py-20 px-4 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-blue-600 text-sm font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Simulasi Pendapatan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Kira-kira berapa cuan yang bisa didapat?</h2>
+                <p class="text-slate-500 text-xs md:text-sm mt-2 max-w-lg mx-auto">
+                    Gunakan simulator interaktif di bawah untuk menghitung potensi kotor pendapatanmu. (Bukan janji/garansi, murni hitungan matematika kasarnya saja).
+                </p>
+            </div>
+
+            <div class="bg-blue-50/50 border border-blue-100 rounded-3xl p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Inputs -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-700 mb-2">
+                            <span>Klip per Bulan</span>
+                            <span class="text-blue-600" id="val-clips">60 Klip</span>
+                        </div>
+                        <input type="range" id="input-clips" min="10" max="300" value="60" step="10" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-700 mb-2">
+                            <span>Estimasi View per Klip</span>
+                            <span class="text-blue-600" id="val-views">5,000 Views</span>
+                        </div>
+                        <input type="range" id="input-views" min="1000" max="100000" value="5000" step="1000" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm font-bold text-slate-700 mb-2">
+                            <span>Sistem Bayaran (per 1.000 Views)</span>
+                            <span class="text-blue-600" id="val-rate">Rp 5.000</span>
+                        </div>
+                        <input type="range" id="input-rate" min="1000" max="15000" value="5000" step="500" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+                </div>
+
+                <!-- Outputs -->
+                <div class="bg-blue-600 text-white p-6 md:p-8 rounded-2xl text-center flex flex-col justify-between h-full shadow-lg shadow-blue-600/10">
+                    <div>
+                        <span class="text-blue-200 text-xs font-bold uppercase tracking-wider block mb-2">Estimasi Kasar Pendapatan Kotor</span>
+                        <div class="text-3xl md:text-4xl font-black text-yellow-300 tracking-tight" id="calc-total">
+                            Rp 1.500.000
+                        </div>
+                    </div>
+                    <div class="mt-6 border-t border-blue-500/50 pt-4 text-xs text-blue-100">
+                        *Ingat: Hasil nyata bergantung pada kualitas materi video, segmentasi audiens, konsistensi upload, dan kesepakatan kompensasi dengan pihak brand.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Fitur) -->
+    <section id="fitur" class="py-20 px-4 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 text-sm font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Senjata Tempur Lengkap</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Alat Bantu Super Lengkap, Bukan Asal Potong!</h2>
+                <p class="text-slate-600 text-sm md:text-base max-w-xl mx-auto mt-2">
+                    Kami hadir buat melipatgandakan produktivitasmu. Biarkan kecerdasan AI melakukan pekerjaan yang repetitif, kamu tinggal fokus pilih momen terbaik!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Pemotongan Pintar Otomatis</h3>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                        AI mendeteksi jeda kalimat secara presisi. Video terpotong rapi tanpa merusak susunan kalimat yang sedang dibicarakan.
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Face Locking Reframer</h3>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                        AI mengunci fokus video agar wajah subjek tetap di tengah layar secara vertikal meskipun posisinya bergerak aktif.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Posisi Subtitle Dinamis</h3>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                        Posisikan teks subtitle dengan bebas di bagian atas, tengah, atau bawah agar tidak tertutup tombol interaksi platform sosial mediamu.
+                    </p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Watermark & Logo Satu Klik</h3>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                        Tinggal upload aset logomu sekali, AI langsung menyisipkannya ke semua klip ekspor demi menjaga orisinalitas branding milikmu.
+                    </p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">6 Kerangka Hook Pilihan</h3>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                        Pilih kerangka hook emosional, edukatif, rasa penasaran, atau hard-selling demi meningkatkan retensi penonton secara maksimal.
+                    </p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Fleksibel Lintas Device</h3>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                        Aplikasi berjalan mulus di platform PC Windows, macOS, serta perangkat HP Android tanpa butuh spesifikasi dewa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3-Step Process (Alur Kerja) -->
+    <section id="cara-kerja" class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 text-sm font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Proses Cepat</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">3 Langkah Mudah Menuju Klip Viral</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-blue-600 text-white font-extrabold text-xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-md shadow-blue-600/10">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Salin & Tempel Link</h3>
+                    <p class="text-slate-500 text-sm">
+                        Cukup copy URL video panjang dari YouTube atau upload file langsung dari memorimu.
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-blue-600 text-white font-extrabold text-xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-md shadow-blue-600/10">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Tentukan Jumlah Klip</h3>
+                    <p class="text-slate-500 text-sm">
+                        Masukkan jumlah klip pendek yang ingin dipotong oleh AI pintar kami secara bersamaan.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-blue-600 text-white font-extrabold text-xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-md shadow-blue-600/10">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Ekspor Video Pendek</h3>
+                    <p class="text-slate-500 text-sm">
+                        Selesai! Klip videomu siap diunggah ke Reels, Shorts, dan TikTok untuk meraup penonton.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifetime Guarantee Banner -->
+    <section class="bg-blue-900 text-white py-16 px-4 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-2xl md:text-4xl font-black mb-4">
+                Uang Kembali 100% Jika Ada Biaya Tersembunyi!
+            </h2>
+            <p class="text-blue-100 text-sm md:text-base max-w-2xl mx-auto mb-8">
+                Kami berkomitmen menjaga transparansi penuh. Kami berani menggaransi uang kamu kembali utuh tanpa ribet kalau di dalam aplikasi ini kamu masih disuruh beli koin, token, atau kredit bulanan apa pun demi memproses video!
+            </p>
+            <a href="https://market.provi.id/form/clipprovit?ref=MUHA2026FF91" target="_blank" class="bg-white hover:bg-slate-100 text-blue-900 font-extrabold py-3.5 px-8 rounded-xl transition shadow-lg text-sm md:text-base inline-block">
+                Klaim Garansi & Lisensi Sekarang
+            </a>
+        </div>
+        <!-- Decorative subtle pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    </section>
+
+    <!-- Pricing Section (Harga) -->
+    <section id="harga" class="py-20 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 text-sm font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Harga Spesial Batch</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Investasi Sekali, Nikmati Selamanya</h2>
+                <p class="text-slate-600 text-sm md:text-base max-w-xl mx-auto mt-2">
+                    Skema harga penawaran kami bersifat bertingkat. Begitu slot batch terisi penuh, harga otomatis melonjak ke tingkat berikutnya. Kunci harga termurahmu hari ini!
+                </p>
+            </div>
+
+            <!-- Batch Grid Progress -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- Batch 1 -->
+                <div class="bg-slate-100 rounded-2xl p-6 border border-slate-200/60 opacity-60 relative">
+                    <span class="absolute top-4 right-4 bg-slate-400 text-white text-xxs font-bold px-2 py-0.5 rounded uppercase">Habis</span>
+                    <h3 class="text-sm font-bold text-slate-500">Batch #1</h3>
+                    <div class="text-xl font-bold text-slate-400 line-through mt-2">Rp 29.000</div>
+                    <p class="text-xs text-slate-400 mt-4">Sudah terjual habis dalam waktu singkat.</p>
+                </div>
+                <!-- Batch 2 (Active) -->
+                <div class="bg-blue-50/50 rounded-2xl p-6 border-2 border-blue-600 relative shadow-md">
+                    <span class="absolute top-4 right-4 bg-blue-600 text-white text-xxs font-bold px-2 py-0.5 rounded uppercase">Aktif</span>
+                    <h3 class="text-sm font-extrabold text-blue-600">Batch #2 (Saat Ini)</h3>
+                    <div class="text-2xl font-black text-slate-900 mt-2">Rp 49.000</div>
+                    <p class="text-xs text-slate-600 mt-4">Kesempatan terbaik mengamankan lisensi termurah saat ini.</p>
+                </div>
+                <!-- Batch 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/60 opacity-80">
+                    <h3 class="text-sm font-bold text-slate-600">Batch #3 (Berikutnya)</h3>
+                    <div class="text-2xl font-bold text-slate-400 mt-2">Rp 99.000</div>
+                    <p class="text-xs text-slate-400 mt-4">Akan segera diaktifkan setelah kuota Batch 2 habis.</p>
+                </div>
+                <!-- Batch 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/60 opacity-80">
+                    <h3 class="text-sm font-bold text-slate-600">Batch #4 (Harga Normal)</h3>
+                    <div class="text-2xl font-bold text-slate-400 mt-2">Rp 499.000</div>
+                    <p class="text-xs text-slate-400 mt-4">Batas akhir penawaran harga lisensi sekali bayar.</p>
+                </div>
+            </div>
+
+            <!-- Major Package Details Card -->
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 max-w-3xl mx-auto shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">Fitur yang Kamu Dapatkan:</h3>
+                        <ul class="space-y-3 text-slate-600 text-sm">
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Akses Unlimited Tanpa Batasan Klip</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <span>100% Tanpa Token & Kredit Ekstra</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Dukungan OS Windows, Mac & Android</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Fitur Face Locking & Smart Reframing</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Gratis Update Fitur Selamanya</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="text-center md:border-l md:border-slate-200 md:pl-8">
+                        <span class="text-xs text-blue-600 font-bold uppercase tracking-wider">Investasi Terbaikmu Hari Ini</span>
+                        <div class="text-4xl font-black text-slate-950 mt-2">Rp 49.000</div>
+                        <p class="text-xs text-slate-400 mt-1">Satu kali bayar, pakai sepuasnya tanpa batas.</p>
+                        <a href="https://market.provi.id/form/clipprovit?ref=MUHA2026FF91" target="_blank" class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3.5 px-4 rounded-xl transition shadow-md shadow-blue-600/10 text-sm inline-block text-center">
+                            Ambil Lisensi Sebelum Naik Harga
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 px-4 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 text-sm font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Informasi Tambahan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Tanya Jawab Seputar ClipProvit</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl border border-slate-200/60 overflow-hidden">
+                    <button class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(1)">
+                        <span>Apakah bisa memotong video langsung dari link YouTube?</span>
+                        <svg id="faq-icon-1" class="w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="faq-content-1" class="px-6 pb-6 text-sm text-slate-600 hidden leading-relaxed">
+                        Tentu saja bisa! Kamu tinggal menyalin tautan (link) dari YouTube, lalu menempelkannya di kolom yang tersedia. Sistem AI cerdas kami akan otomatis mengunduh sekaligus memprosesnya menjadi kumpulan klip pendek.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl border border-slate-200/60 overflow-hidden">
+                    <button class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(2)">
+                        <span>Apakah ada batas durasi video atau jumlah ekspor?</span>
+                        <svg id="faq-icon-2" class="w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="faq-content-2" class="px-6 pb-6 text-sm text-slate-600 hidden leading-relaxed">
+                        Sama sekali tidak ada batasan! Mau durasi videonya beberapa menit ataupun berjam-jam, serta berapa pun jumlah klip pendek yang ingin kamu buat, semuanya 100% bebas tanpa limit kuota.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl border border-slate-200/60 overflow-hidden">
+                    <button class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(3)">
+                        <span>Apakah beneran sistem bayar sekali untuk selamanya (lifetime)?</span>
+                        <svg id="faq-icon-3" class="w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="faq-content-3" class="px-6 pb-6 text-sm text-slate-600 hidden leading-relaxed">
+                        Benar sekali untuk Batch #2 dan Batch #3 ini. Kamu hanya perlu membayar satu kali saja di awal dan bisa menggunakannya sepuasnya selamanya tanpa harus khawatir adanya biaya langganan bulanan maupun tahunan.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-xl border border-slate-200/60 overflow-hidden">
+                    <button class="w-full text-left p-6 font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFaq(4)">
+                        <span>Bagaimana jika saya memerlukan bantuan teknis?</span>
+                        <svg id="faq-icon-4" class="w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="faq-content-4" class="px-6 pb-6 text-sm text-slate-600 hidden leading-relaxed">
+                        Kami menyediakan layanan dukungan (support) langsung melalui tim kami di WhatsApp. Kamu bisa bertanya atau berdiskusi seputar fitur kapan saja jika mengalami kendala teknis.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Footer -->
+    <footer class="bg-slate-900 text-white py-12 px-4 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2">
+                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span class="text-base font-extrabold tracking-tight">ClipProvit</span>
+            </div>
+            <p class="text-xs text-slate-400 text-center md:text-left">
+                © 2026 ClipProvit. All rights reserved. Alat bantu potong video cerdas berbasis AI.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         LIVE SALES NOTIFICATION POPUP (Social Proof)
+         ========================================== -->
+    <div id="sales-popup" class="fixed bottom-6 left-6 z-50 bg-white border border-slate-100 rounded-2xl p-4 shadow-xl max-w-sm flex items-center space-x-4 transition-all duration-500 transform translate-y-28 opacity-0 pointer-events-none md:pointer-events-auto">
+        <!-- Badge icon thumbnail video/AI -->
+        <div class="relative flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
+            </span>
+        </div>
+        <!-- Detail Info text -->
+        <div class="flex-1 min-w-0 pr-4">
+            <h4 class="text-xs font-bold text-slate-900 tracking-tight leading-none" id="sales-title">Rian dari Jakarta Selatan</h4>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Baru saja membeli <span class="font-bold text-blue-600">ClipProvit - Batch 2</span></p>
+            <span class="text-[9px] text-slate-400 block mt-1" id="sales-time">Baru saja</span>
+        </div>
+        <!-- Close button -->
+        <button onclick="closeSalesPopup()" class="absolute top-2.5 right-2.5 text-slate-400 hover:text-slate-600 focus:outline-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ==========================================
+        // COUNTDOWN TIMER LOGIC (Evergreen 2h 14m 35s)
+        // ==========================================
+        let countdownTime;
+        
+        // Simpan sisa waktu di sessionStorage biar waktu terus berlanjut saat reload page
+        if (sessionStorage.getItem('clipprovit_countdown')) {
+            countdownTime = parseInt(sessionStorage.getItem('clipprovit_countdown'));
+        } else {
+            // Default: 2 Jam, 14 Menit, 35 Detik = 8075 detik
+            countdownTime = 8075;
+            sessionStorage.setItem('clipprovit_countdown', countdownTime.toString());
+        }
+
+        function updateCountdown() {
+            if (countdownTime <= 0) {
+                // Restart timer agar tetap urgent saat menyentuh angka 0
+                countdownTime = 8075; 
+            } else {
+                countdownTime--;
+            }
+            sessionStorage.setItem('clipprovit_countdown', countdownTime.toString());
+
+            // Hitung jam, menit, detik
+            const hours = Math.floor(countdownTime / 3600);
+            const minutes = Math.floor((countdownTime % 3600) / 60);
+            const seconds = countdownTime % 60;
+
+            // Format angka agar selalu dua digit (cth: 02)
+            const formattedHours = hours.toString().padStart(2, '0');
+            const formattedMinutes = minutes.toString().padStart(2, '0');
+            const formattedSeconds = seconds.toString().padStart(2, '0');
+
+            // Update DOM element timer promo atas
+            document.getElementById('timer-top-hours').textContent = formattedHours;
+            document.getElementById('timer-top-minutes').textContent = formattedMinutes;
+            document.getElementById('timer-top-seconds').textContent = formattedSeconds;
+
+            // Update DOM element timer kartu harga tengah
+            document.getElementById('timer-card-hours').textContent = formattedHours;
+            document.getElementById('timer-card-minutes').textContent = formattedMinutes;
+            document.getElementById('timer-card-seconds').textContent = formattedSeconds;
+        }
+
+        // Jalankan countdown tiap 1 detik sekali
+        setInterval(updateCountdown, 1000);
+
+
+        // ==========================================
+        // DYNAMIC WORKSPACE / INTERACTIVE DEMO LOGIC
+        // ==========================================
+        let mockVideoType = null; // 'youtube' or 'local'
+        let youtubeId = null;
+        let localVideoUrl = null;
+        let subtitleInterval = null;
+        let activeClipId = 1;
+
+        // Subtitles database mapped to clips
+        const mockSubtitles = {
+            1: [
+                { text: "Wah gila sih, ini rahasia yang jarang dibongkar!" },
+                { text: "Banyak kreator sukses tapi gak mau bagi-bagi cara ini." },
+                { text: "Padahal kuncinya cuma ada di 3 detik pertama video kamu." },
+                { text: "Dengerin baik-baik penjelasannya ya!" }
+            ],
+            2: [
+                { text: "Ternyata algoritma itu polanya selalu berulang." },
+                { text: "Mereka cuma menilai seberapa lama orang nonton videomu." },
+                { text: "Makanya, pastikan hook awal kamu langsung to-the-point!" },
+                { text: "Ini trik bisnis yang bakal menghemat biaya iklan kamu." }
+            ],
+            3: [
+                { text: "Jangan tunggu besok, mulai dari apa yang kamu punya!" },
+                { text: "Konsistensi mengalahkan kesempurnaan setiap saat." },
+                { text: "Clipper yang rajin upload akan selalu memenangkan pasar." },
+                { text: "Ambil tindakan sekarang juga dan rasakan bedanya!" }
+            ]
+        };
+
+        // File Handler
+        function handleMockFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                mockVideoType = 'local';
+                localVideoUrl = URL.createObjectURL(file);
+                startMockAnalysis("Membaca file video lokal...");
+            }
+        }
+
+        // Process Action Trigger
+        function processMockVideo() {
+            const urlInput = document.getElementById('mock-yt-url').value.trim();
+            if (urlInput) {
+                const extractedId = extractYouTubeId(urlInput);
+                if (extractedId) {
+                    mockVideoType = 'youtube';
+                    youtubeId = extractedId;
+                    startMockAnalysis("Menghubungkan ke server YouTube...");
+                } else {
+                    // Fallback to default demo video if invalid link
+                    mockVideoType = 'youtube';
+                    youtubeId = "dQw4w9WgXcQ"; // Default fun video
+                    startMockAnalysis("Link YouTube tidak valid. Memuat video demo default...");
+                }
+            } else {
+                // If nothing is input, load a default YouTube video as showcase
+                mockVideoType = 'youtube';
+                youtubeId = "Xk29p_FjRkY"; // ClipProvit source video or sample
+                startMockAnalysis("Memuat video demo bawaan...");
+            }
+        }
+
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // Simulated AI Pipeline with progress updates
+        function startMockAnalysis(initText) {
+            document.getElementById('mock-input-zone').classList.add('hidden');
+            document.getElementById('mock-loading-zone').classList.remove('hidden');
+            
+            const progressEl = document.getElementById('mock-progress');
+            const textEl = document.getElementById('mock-loading-text');
+            
+            let progress = 0;
+            textEl.textContent = initText;
+            progressEl.style.width = '0%';
+
+            const stages = [
+                { limit: 25, text: "Mengunduh & memisahkan media..." },
+                { limit: 50, text: "Membuat transkrip audio otomatis..." },
+                { limit: 75, text: "Deteksi wajah & Face Locking (Reframing)..." },
+                { limit: 100, text: "Memotong momen terbaik menjadi klip vertikal..." }
+            ];
+
+            let stageIdx = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 8) + 4;
+                if (progress >= 100) progress = 100;
+                
+                progressEl.style.width = progress + '%';
+
+                if (stageIdx < stages.length && progress >= stages[stageIdx].limit) {
+                    textEl.textContent = stages[stageIdx].text;
+                    stageIdx++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(initMockPlayer, 600);
+                }
+            }, 120);
+        }
+
+        // Render actual playable video elements
+        function initMockPlayer() {
+            document.getElementById('mock-loading-zone').classList.add('hidden');
+            document.getElementById('mock-player-zone').classList.remove('hidden');
+            
+            const container = document.getElementById('mock-video-container');
+            container.innerHTML = ""; // Clear
+
+            if (mockVideoType === 'youtube') {
+                // Render embed YouTube
+                container.innerHTML = `
+                    <iframe id="mock-yt-player" class="w-full h-full rounded-xl pointer-events-none" 
+                        src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${youtubeId}&enablejsapi=1" 
+                        title="YouTube video player" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>`;
+            } else if (mockVideoType === 'local') {
+                // Render native video player
+                container.innerHTML = `
+                    <video id="mock-native-player" class="w-full h-full object-cover rounded-xl" autoplay muted loop>
+                        <source src="${localVideoUrl}" type="video/mp4">
+                    </video>`;
+            }
+
+            // Mark Indicator active
+            document.getElementById('clip-status-indicator').textContent = "AI Processed";
+            document.getElementById('clip-status-indicator').className = "text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full font-bold";
+
+            // Select Clip #1 default
+            selectMockClip(1);
+        }
+
+        // Simulate jumping/navigating through clips & dynamically running subtitles
+        function selectMockClip(clipId) {
+            activeClipId = clipId;
+            
+            // Highlight selected clip element
+            for (let i = 1; i <= 3; i++) {
+                const clipEl = document.getElementById(`mock-clip-${i}`);
+                if (i === clipId) {
+                    clipEl.classList.remove('border-transparent');
+                    clipEl.classList.add('border-blue-500', 'bg-slate-800/80');
+                } else {
+                    clipEl.classList.remove('border-blue-500', 'bg-slate-800/80');
+                    clipEl.classList.add('border-transparent');
+                }
+            }
+
+            // Seek video if supported
+            if (mockVideoType === 'youtube') {
+                const iframe = document.getElementById('mock-yt-player');
+                if (iframe) {
+                    // Start times: Clip #1: 0s, Clip #2: 25s, Clip #3: 50s
+                    const startSec = clipId === 1 ? 0 : (clipId === 2 ? 25 : 50);
+                    iframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&loop=1&start=${startSec}&playlist=${youtubeId}`;
+                }
+            } else if (mockVideoType === 'local') {
+                const video = document.getElementById('mock-native-player');
+                if (video) {
+                    const startSec = clipId === 1 ? 0 : (clipId === 2 ? 15 : 30);
+                    video.currentTime = startSec;
+                }
+            }
+
+            // Simulating subtitle sequences
+            if (subtitleInterval) clearInterval(subtitleInterval);
+            
+            const subs = mockSubtitles[clipId];
+            const subTextEl = document.getElementById('mock-subtitle');
+            
+            let currentSubIdx = 0;
+            subTextEl.textContent = subs[0].text;
+
+            subtitleInterval = setInterval(() => {
+                currentSubIdx = (currentSubIdx + 1) % subs.length;
+                subTextEl.textContent = subs[currentSubIdx].text;
+            }, 3000); // cycle lines every 3 seconds
+
+            // Simulate camera panning overlay movement (Face Locking Simulation)
+            const faceLockBox = document.getElementById('face-lock-box');
+            if (faceLockBox) {
+                // Move face lock box depending on chosen clip to simulate active panning
+                if (clipId === 1) {
+                    faceLockBox.style.top = "20%";
+                    faceLockBox.style.left = "40%";
+                } else if (clipId === 2) {
+                    faceLockBox.style.top = "30%";
+                    faceLockBox.style.left = "28%";
+                } else {
+                    faceLockBox.style.top = "15%";
+                    faceLockBox.style.left = "48%";
+                }
+            }
+        }
+
+        // Reset workspace to initial state
+        function resetMockDashboard() {
+            if (subtitleInterval) clearInterval(subtitleInterval);
+            
+            const container = document.getElementById('mock-video-container');
+            container.innerHTML = "";
+
+            document.getElementById('mock-yt-url').value = "";
+            document.getElementById('mock-player-zone').classList.add('hidden');
+            document.getElementById('mock-loading-zone').classList.add('hidden');
+            document.getElementById('mock-input-zone').classList.remove('hidden');
+
+            document.getElementById('clip-status-indicator').textContent = "Demo Mode";
+            document.getElementById('clip-status-indicator').className = "text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-semibold";
+
+            // Clean borders
+            for (let i = 1; i <= 3; i++) {
+                const clipEl = document.getElementById(`mock-clip-${i}`);
+                clipEl.classList.remove('border-blue-500', 'bg-slate-800/80');
+                clipEl.classList.add('border-transparent');
+            }
+        }
+
+
+        // ==========================================
+        // LIVE SALES POPUP LOGIC (Social Proof)
+        // ==========================================
+        const salesData = [
+            { name: "Andi", city: "Bandung", time: "2 menit yang lalu" },
+            { name: "Rian", city: "Jakarta Selatan", time: "Baru saja" },
+            { name: "Siti", city: "Surabaya", time: "5 menit yang lalu" },
+            { name: "Dewi", city: "Medan", time: "1 menit yang lalu" },
+            { name: "Budi", city: "Yogyakarta", time: "4 menit yang lalu" },
+            { name: "Fikri", city: "Semarang", time: "Baru saja" },
+            { name: "Putri", city: "Makassar", time: "3 menit yang lalu" },
+            { name: "Hendra", city: "Tangerang", time: "6 menit yang lalu" },
+            { name: "Novi", city: "Denpasar", time: "Baru saja" },
+            { name: "Zidan", city: "Palembang", time: "2 menit yang lalu" }
+        ];
+
+        let popupInterval;
+
+        function showSalesPopup() {
+            const popup = document.getElementById('sales-popup');
+            const titleEl = document.getElementById('sales-title');
+            const timeEl = document.getElementById('sales-time');
+
+            const randomSale = salesData[Math.floor(Math.random() * salesData.length)];
+
+            titleEl.textContent = `${randomSale.name} dari ${randomSale.city}`;
+            timeEl.textContent = randomSale.time;
+
+            popup.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            popup.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                closeSalesPopup();
+            }, 5000);
+        }
+
+        function closeSalesPopup() {
+            const popup = document.getElementById('sales-popup');
+            popup.classList.remove('translate-y-0', 'opacity-100');
+            popup.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+        }
+
+        function startSalesPopupLoop() {
+            setTimeout(() => {
+                showSalesPopup();
+                popupInterval = setInterval(showSalesPopup, 12000);
+            }, 4000);
+        }
+
+
+        // ==========================================
+        // CALCULATOR LOGIC
+        // ==========================================
+        const inputClips = document.getElementById('input-clips');
+        const inputViews = document.getElementById('input-views');
+        const inputRate = document.getElementById('input-rate');
+
+        const valClips = document.getElementById('val-clips');
+        const valViews = document.getElementById('val-views');
+        const valRate = document.getElementById('val-rate');
+        const calcTotal = document.getElementById('calc-total');
+
+        function formatIDR(number) {
+            return "Rp " + Math.round(number).toLocaleString('id-ID');
+        }
+
+        function updateCalculator() {
+            const clips = parseInt(inputClips.value);
+            const views = parseInt(inputViews.value);
+            const rate = parseInt(inputRate.value);
+
+            valClips.textContent = `${clips.toLocaleString('id-ID')} Klip`;
+            valViews.textContent = `${views.toLocaleString('id-ID')} Views`;
+            valRate.textContent = formatIDR(rate);
+
+            const total = clips * (views / 1000) * rate;
+            calcTotal.textContent = formatIDR(total);
+        }
+
+        inputClips.addEventListener('input', updateCalculator);
+        inputViews.addEventListener('input', updateCalculator);
+        inputRate.addEventListener('input', updateCalculator);
+
+
+        // ==========================================
+        // FAQ ACCORDION LOGIC
+        // ==========================================
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+
+        // Setup awal saat web di-load
+        window.onload = function() {
+            updateCountdown();
+            updateCalculator();
+            startSalesPopupLoop();
+        }
+    </script>
+</body>
+</html>
